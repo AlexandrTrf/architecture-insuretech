@@ -1,0 +1,41 @@
+﻿# Клиент
+type Client {
+  id: ID!,
+  name: String!,
+  age: Int!
+  documents: [Document!]
+  relatives: [Relative!]
+}
+
+# Документ
+type Document {
+    id: ID!,
+    type: String!,
+    number: String!,
+    issueDate: String!,
+    expiryDate: String!
+}
+
+# Родственник
+type Relative {
+    id: ID!,
+    relationType: String!,
+    name: String!,
+    age: Int!
+}
+
+# Запрос
+type Query {
+  client(id: ID!): Client
+}
+
+
+# Пример запроса, возвращающий некоторые данные о пользователе
+query GetClient($id: ID!) {
+    user(id: $id) {
+        id
+        name
+        documents
+    }
+}
+
